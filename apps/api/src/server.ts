@@ -1,0 +1,2 @@
+import {createApp} from "./app.js";import {env} from "./config/env.js";import {connectDatabase} from "./config/database.js";
+const start=async()=>{if(env.NODE_ENV!=="test")await connectDatabase();createApp().listen(env.API_PORT,()=>process.stdout.write("CampusOS API listening on port "+env.API_PORT+"\\n"));};start().catch((error:unknown)=>{process.stderr.write(String(error)+"\\n");process.exit(1);});
