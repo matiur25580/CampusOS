@@ -12,9 +12,18 @@ CampusOS is a foundation for universities, colleges and multi-campus institution
 - Dockerfiles, Docker Compose and GitHub Actions CI
 - Responsive campus operations dashboard shell with fictional demo data
 
+## Milestone 2 — Identity and institution access
+- Secure account registration/login, bcrypt password hashing and validated short-lived access JWTs
+- Opaque refresh sessions stored as SHA-256 digests, HttpOnly cookie, rotation, logout and replay-family revocation
+- Institution workspaces, role-based memberships and server-derived tenant isolation
+- Campus and department directories, institution-bound references and membership scope assignments
+- Roles for owners, institution/campus administrators, registrars, admissions, faculty, department managers, finance, student services and auditors
+- React authentication and institution workspace management
+- Student privacy boundary and default-deny campus/department scope foundations
+
 ## Local development
 1. Install Node.js 22+ and Docker (optional).
-2. Copy .env.example to .env and adjust values.
+2. Copy .env.example to .env and set a unique JWT_SECRET.
 3. Start MongoDB locally or run docker compose up --build.
 4. Run npm install and then npm run dev.
 
@@ -27,6 +36,6 @@ Web: http://localhost:5173
 - npm run build
 
 ## Privacy and scope boundaries
-All dashboard names, counts, courses and activity entries are fictional demo data. This milestone does not include authentication, institution membership, tenant/campus isolation, student records, admissions processing, grading, financial transactions or official academic records. Do not enter real student, applicant, faculty or payment information into this foundation preview.
+All dashboard names, counts, courses and activity entries are fictional demo data. Student records, admissions files, grades, payment transactions and official academic records are not implemented. The privacy policy endpoint documents safeguards for later student-record routes; it is not a substitute for those controls. Do not enter real student, applicant, faculty or payment information into this milestone.
 
-Milestone 2 is planned to introduce identity, institution workspaces, membership, campus/department scopes, least-privilege RBAC and student privacy controls. No accreditation, government integration, real payment processing or autonomous admission decisions are claimed.
+Email invitations, owner transfer, SSO, MFA, official academic integrations, accreditation, government integration and real payment processing are not implemented. No autonomous admission decisions are claimed. This is not an accreditation certification or a claim of production readiness.
