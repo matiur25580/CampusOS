@@ -21,7 +21,7 @@ CampusOS is a foundation for universities, colleges and multi-campus institution
 - React authentication and institution workspace management
 - Student privacy boundary and default-deny campus/department scope foundations
 
-## Local development
+## Milestone 3 — Student registry and enrollment\n- Institution-scoped student records with unique student numbers and minimal profile fields\n- Campus + department scope enforcement for non-global roles; empty scope is deny-by-default\n- Search, filters, pagination, student detail and validated enrollment-status transitions\n- Append-only audit events for record creation, detail access and enrollment changes\n- No admissions documents, grades, attendance, payments or official integrations\n\n## Local development
 1. Install Node.js 22+ and Docker (optional).
 2. Copy .env.example to .env and set a unique JWT_SECRET.
 3. Start MongoDB locally or run docker compose up --build.
@@ -36,6 +36,6 @@ Web: http://localhost:5173
 - npm run build
 
 ## Privacy and scope boundaries
-All dashboard names, counts, courses and activity entries are fictional demo data. Student records, admissions files, grades, payment transactions and official academic records are not implemented. The privacy policy endpoint documents safeguards for later student-record routes; it is not a substitute for those controls. Do not enter real student, applicant, faculty or payment information into this milestone.
+All dashboard names, counts, courses and activity entries are fictional demo data. Student registry and enrollment lifecycle metadata are implemented with tenant and campus/department scope checks. Admissions files, grades, attendance, payment transactions and official academic records are not implemented. The privacy policy endpoint documents safeguards for later student-record routes; it is not a substitute for those controls. Use synthetic student records only until institutional privacy, retention, access logging and legal-basis reviews are complete. Do not enter real applicant, faculty or payment information.
 
 Email invitations, owner transfer, SSO, MFA, official academic integrations, accreditation, government integration and real payment processing are not implemented. No autonomous admission decisions are claimed. This is not an accreditation certification or a claim of production readiness.
