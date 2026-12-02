@@ -6,7 +6,7 @@ export default function OperationsWorkspace({institutionId,token,role,campuses,d
  const [campusId,setCampusId]=useState(""),[departmentId,setDepartmentId]=useState(""),[roomCode,setRoomCode]=useState(""),[roomName,setRoomName]=useState(""),[capacity,setCapacity]=useState(40);
  const [offeringId,setOfferingId]=useState(""),[roomId,setRoomId]=useState(""),[instructorId,setInstructorId]=useState(""),[title,setTitle]=useState("Lecture"),[startsAt,setStartsAt]=useState(""),[endsAt,setEndsAt]=useState("");
  const [marks,setMarks]=useState<Record<string,string>>({});
- const canSchedule=["owner","institution_administrator","campus_administrator","registrar"].includes(role),canTake=["owner","institution_administrator","campus_administrator","registrar","faculty","department_manager"].includes(role);
+ const canSchedule=["owner","institution_administrator","campus_administrator","registrar","department_manager"].includes(role),canTake=["owner","institution_administrator","campus_administrator","registrar","faculty","department_manager"].includes(role);
  const request=useCallback(async(path:string,method="GET",body?:unknown)=>{const r=await fetch(API+"/institutions/"+institutionId+path,{method,headers:{authorization:"Bearer "+token,...(body?{"content-type":"application/json"}:{})},body:body?JSON.stringify(body):undefined});const d=await r.json();if(!r.ok)throw new Error(d.error?.message||"Request failed");return d;},[institutionId,token]);
  const reload=useCallback(async()=>{const [r,o,s]=await Promise.all([request("/rooms"),request("/course-offerings"),request("/class-sessions")]);setRooms(r.rooms);setOfferings(o.offerings);setSessions(s.sessions);},[request]);
  useEffect(()=>{reload().catch(e=>setError(e.message));},[reload]);
