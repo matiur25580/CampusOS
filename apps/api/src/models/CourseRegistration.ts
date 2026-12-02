@@ -1,0 +1,5 @@
+import mongoose,{Schema} from "mongoose";
+export interface CourseRegistrationDocument extends mongoose.Document{institution:mongoose.Types.ObjectId;student:mongoose.Types.ObjectId;offering:mongoose.Types.ObjectId;status:"enrolled"|"waitlisted"|"dropped";registeredAt:Date;updatedAt:Date;createdBy:mongoose.Types.ObjectId;}
+const schema=new Schema<CourseRegistrationDocument>({institution:{type:Schema.Types.ObjectId,ref:"Institution",required:true,immutable:true},student:{type:Schema.Types.ObjectId,ref:"Student",required:true,immutable:true},offering:{type:Schema.Types.ObjectId,ref:"CourseOffering",required:true,immutable:true},status:{type:String,enum:["enrolled","waitlisted","dropped"],required:true},registeredAt:{type:Date,default:Date.now,required:true},createdBy:{type:Schema.Types.ObjectId,ref:"User",required:true,immutable:true}},{timestamps:{createdAt:true,updatedAt:true},versionKey:false});
+schema.index({institution:1,student:1,offering:1},{unique:true});schema.index({institution:1,offering:1,status:1,registeredAt:1});
+export const CourseRegistrationModel=mongoose.model<CourseRegistrationDocument>("CourseRegistration",schema);
