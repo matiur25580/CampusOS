@@ -107,7 +107,7 @@ Web: http://localhost:5173
 - npm run build
 
 ## Privacy and scope boundaries
-All dashboard names, counts, courses and activity entries are fictional demo data. Student registry, admissions application workflow, enrollment, academic catalog, course registration, timetable, attendance, examination, published grade metadata, faculty teaching assignments, tuition invoice/payment ledger records and student support case workflows are implemented with tenant and campus/department scope checks. Admissions document intake, clinical/counselling records, GPA calculation, official academic transcripts, grade appeals, payment gateway integrations and official academic integrations are not implemented. The privacy policy endpoint documents safeguards for later student-record routes; it is not a substitute for those controls. Use synthetic student records only until institutional privacy, retention, access logging and legal-basis reviews are complete. Do not enter real applicant, faculty or payment information.
+All dashboard names, counts, courses and activity entries are fictional demo data. Student registry, admissions application workflow, enrollment, academic catalog, course registration, timetable, attendance, examination, published grade metadata, faculty teaching assignments, tuition invoice/payment ledger records and student support case workflows are implemented with tenant and campus/department scope checks. Admissions document intake, clinical/counselling records, GPA calculation, official academic transcripts, payment gateway integrations and official academic integrations are not implemented. Guardian access is limited to institution-verified, explicitly linked student records and a read-only academic progress view. The privacy policy endpoint documents safeguards for later student-record routes; it is not a substitute for those controls. Use synthetic student records only until institutional privacy, retention, access logging and legal-basis reviews are complete. Do not enter real applicant, faculty or payment information.
 
 Email invitations, owner transfer, SSO, MFA, official academic integrations, accreditation, government integration and real payment processing are not implemented. No autonomous admission decisions are claimed. This is not an accreditation certification or a claim of production readiness.
 
@@ -120,3 +120,15 @@ Students can browse eligible course sections, register within published term win
 ### Milestone 15 — Student finance self-service & fee transparency
 
 Students can view their own institution-issued invoices, line-item fee breakdowns, issue and due dates, waivers, paid amounts, outstanding balances and recorded payment receipts from the student portal. The API derives the student from the authenticated student membership and linked record; no client-supplied student or invoice identifier is trusted. Finance views are recorded in the append-only student audit stream. This milestone is read-only: it does not accept payments, alter invoices, issue refunds or verify external bank settlement. See [Milestone 15 documentation](docs/milestone-15-student-finance-self-service.md).
+
+### Milestone 16 — Academic operations analytics
+
+Institution-scoped operational dashboards summarize admissions, enrollment, course registration, attendance and published-grade outcomes. Date ranges are bounded, small groups are suppressed, and the dashboard excludes student-identifying details and finance records. See [Milestone 16 documentation](docs/milestone-16-academic-operations-analytics.md).
+
+### Milestone 17 — Student grade appeal & academic review
+
+Students may submit and track a review request for a published grade; authorized scoped staff can review and record a recommendation or referral. Original published grades remain immutable in this workflow, and student/staff actions are audited. See [Milestone 17 documentation](docs/milestone-17-student-grade-appeals.md).
+
+### Milestone 18 — Parent/guardian read-only student progress portal
+
+Institution staff with student-management permission and the relevant campus/department scope can verify and link an existing CampusOS guardian account to a student. Guardians can view only actively linked students, current course registrations, recent timetable and attendance, and published grades. Link revocation immediately removes access; portal views and relationship lifecycle events are recorded in the append-only student audit stream. Guardian accounts receive no student, finance, support-case, analytics or academic mutation permissions. Institutions remain responsible for verifying legal authority, custody/consent and age-specific policy. No guardian self-registration, invitations, document upload, fee visibility, messaging or grade/attendance changes are included. See [Milestone 18 documentation](docs/milestone-18-guardian-progress-portal.md).
