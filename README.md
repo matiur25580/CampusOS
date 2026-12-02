@@ -58,7 +58,7 @@ CampusOS is a foundation for universities, colleges and multi-campus institution
 - Pre-payment fee waivers with required reasons, invoice balance validation and append-only finance audit events.
 - Finance read/manage permissions, campus/department scope enforcement, paginated invoice listing and payment history.
 - React finance workspace for invoice issuance, payment recording, waiver application and outstanding-balance review.
-- No payment gateway, card-data collection, automated fee-plan generation, refunds, chargebacks, bank reconciliation or student self-service portal.
+- No payment gateway, card-data collection, automated fee-plan generation, refunds, chargebacks or bank reconciliation. Read-only student fee visibility was added later in Milestone 15.
 
 ## Milestone 10 — Faculty directory & teaching workload
 - Active institution faculty memberships are listed with campus/department scopes, teaching section counts and class-session duration summaries.
