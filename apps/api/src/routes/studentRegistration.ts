@@ -1,4 +1,5 @@
 import {Router} from "express";
+import {z} from "zod";
 import mongoose from "mongoose";
 import {asyncHandler,HttpError} from "../lib/http.js";
 import {authenticate,requireInstitutionMembership,requirePermission} from "../middleware/auth.js";
@@ -26,14 +27,14 @@ studentRegistrationRouter.get("/:institutionId/student-portal/registration-optio
  const offerings=await CourseOfferingModel.find({institution:org(req),campus:student.campus,department:student.department,status:"open"}).populate({path:"course",match:{status:"active"},select:"code title credits"}).populate({path:"term",match:{institution:org(req),status:"open",registrationOpensAt:{$lte:now},registrationClosesAt:{$gte:now}},select:"code name registrationOpensAt registrationClosesAt startsAt endsAt"}).sort({createdAt:1}).limit(200).lean();
  const eligible=offerings.filter(o=>o.course&&o.term);
  const registrations=await CourseRegistrationModel.find({institution:org(req),student:student._id,status:{$in:["enrolled","waitlisted"]}}).populate({path:"offering",select:"course term"}).lean();
- const activeByOffering=new Set(registrations.map(r=>String(r.offering&&typeof r.offering==="object"?(r.offering as any)._id:r.offering)));
+ const activeByOffering=new Map(registrations.map(r=>[String(r.offering&&typeof r.offering==="object"?(r.offering as any)._id:r.offering),{id:String(r._id),status:r.status}]));
  const courseIds=new Set(registrations.map(r=>{const offering=r.offering as any;return offering?.course?String(offering.course):""}).filter(Boolean));
- res.json({offerings:eligible.map(o=>({id:String(o._id),section:o.section,capacity:o.capacity,enrollmentCount:o.enrollmentCount,remainingSeats:Math.max(0,o.capacity-o.enrollmentCount),course:o.course,term:o.term,alreadyRegistered:activeByOffering.has(String(o._id)),courseAlreadyRegistered:courseIds.has(String((o.course as any)._id))}))});
+ res.json({offerings:eligible.map(o=>({id:String(o._id),section:o.section,capacity:o.capacity,enrollmentCount:o.enrollmentCount,remainingSeats:Math.max(0,o.capacity-o.enrollmentCount),course:o.course,term:o.term,alreadyRegistered:activeByOffering.has(String(o._id)),registrationId:activeByOffering.get(String(o._id))?.id??null,registrationStatus:activeByOffering.get(String(o._id))?.status??null,courseAlreadyRegistered:courseIds.has(String((o.course as any)._id))}))});
 }));
 
 studentRegistrationRouter.post("/:institutionId/student-portal/registrations",requirePermission("student:portal:read"),asyncHandler(async(req,res)=>{
  const student=await selfStudent(req);
- const input=(await import("zod")).z.object({offeringId:(await import("zod")).z.string().refine(mongoose.isValidObjectId)}).parse(req.body);
+ const input=z.object({offeringId:z.string().refine(mongoose.isValidObjectId)}).parse(req.body);
  const now=new Date();
  const offering=await CourseOfferingModel.findOne({_id:input.offeringId,institution:org(req),campus:student.campus,department:student.department,status:"open"}).select("_id course term capacity enrollmentCount");
  if(!offering)throw new HttpError(404,"OFFERING_NOT_AVAILABLE","This course section is not available for your academic scope.");
