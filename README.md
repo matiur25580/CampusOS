@@ -136,3 +136,7 @@ Institution staff with student-management permission and the relevant campus/dep
 ### Milestone 19 — Official academic record requests
 
 Students can request an official transcript or enrollment verification, select a purpose and copy count, track the Registrar decision, and cancel only before review. Authorized Registrars can review, approve/reject and record fulfillment references within campus/department scope. Student and staff actions are audited. CampusOS records workflow metadata only: it does not generate, sign, email or deliver official documents. See [Milestone 19 documentation](docs/milestone-19-academic-record-requests.md).
+
+### Milestone 20 — Official academic credential issuance & verification register
+
+After an M19 request is fulfilled, authorized Registrars can register each issued copy with an institution-unique serial number and a one-time 256-bit verification code. Only a SHA-256 digest is stored. Public verification returns minimal credential type, serial, issue date and active/revoked status without disclosing student identity or academic details. Students can view their own credential register entries; authorized staff can revoke with a reason. CampusOS does not generate, sign, host or deliver documents. See [Milestone 20 documentation](docs/milestone-20-academic-credential-register.md).
