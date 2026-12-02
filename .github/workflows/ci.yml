@@ -10,11 +10,10 @@ jobs:
     services:
       mongodb:
         image: mongo:7
-        command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
         ports:
           - 27017:27017
         options: >-
-          --health-cmd "mongosh --eval 'try { rs.status().ok } catch (e) { rs.initiate().ok }'"
+          --health-cmd "mongosh --eval 'db.adminCommand({ ping: 1 })'"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
