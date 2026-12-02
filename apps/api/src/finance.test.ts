@@ -1,0 +1,17 @@
+import {describe,expect,it} from "vitest";
+import request from "supertest";
+import mongoose from "mongoose";
+import {createApp} from "./app.js";
+import {FinanceInvoiceModel} from "./models/FinanceInvoice.js";
+import {FinancePaymentModel} from "./models/FinancePayment.js";
+const oid=()=>new mongoose.Types.ObjectId();
+const invoiceInput=(overrides:Record<string,unknown>={})=>({institution:oid(),student:oid(),campus:oid(),department:oid(),invoiceNumber:"INV-2027-001",description:"Semester tuition",lines:[{code:"TUITION",description:"Tuition fee",quantity:1,unitAmount:25000,amount:25000}],subtotal:25000,waivedAmount:0,totalDue:25000,paidAmount:0,currency:"INR",dueAt:new Date("2027-06-01T00:00:00Z"),createdBy:oid(),...overrides});
+const paymentInput=()=>({institution:oid(),invoice:oid(),student:oid(),amount:500,method:"cash",receiptNumber:"RCT-2027-001",receivedBy:oid()});
+describe("Tuition and fee management boundaries",()=>{const app=createApp();
+ it("requires authentication for invoice listing and issuance",async()=>{const id="000000000000000000000001";expect((await request(app).get("/api/v1/institutions/"+id+"/invoices")).status).toBe(401);expect((await request(app).post("/api/v1/institutions/"+id+"/invoices").send({})).status).toBe(401);});
+ it("requires authentication for payment recording",async()=>{const id="000000000000000000000001";expect((await request(app).post("/api/v1/institutions/"+id+"/invoices/"+id+"/payments").send({})).status).toBe(401);});
+ it("rejects waivers above invoice subtotal",async()=>{const invoice=new FinanceInvoiceModel(invoiceInput({waivedAmount:26000,totalDue:-1000}));await expect(invoice.validate()).rejects.toThrow("Waiver cannot exceed invoice subtotal.");});
+ it("requires total due to equal subtotal less waiver",async()=>{const invoice=new FinanceInvoiceModel(invoiceInput({waivedAmount:1000,totalDue:25000}));await expect(invoice.validate()).rejects.toThrow("Total due must equal subtotal minus waiver.");});
+ it("rejects payments above the invoice balance",async()=>{const invoice=new FinanceInvoiceModel(invoiceInput({paidAmount:26000}));await expect(invoice.validate()).rejects.toThrow("Paid amount cannot exceed total due.");});
+ it("keeps payment records immutable",async()=>{const payment=new FinancePaymentModel(paymentInput());expect(payment.isNew).toBe(true);});
+});

@@ -1,0 +1,6 @@
+import mongoose,{Schema} from "mongoose";
+const schema=new Schema({institution:{type:Schema.Types.ObjectId,ref:"Institution",required:true,immutable:true},invoice:{type:Schema.Types.ObjectId,ref:"FinanceInvoice",required:true,immutable:true},student:{type:Schema.Types.ObjectId,ref:"Student",required:true,immutable:true},amount:{type:Number,required:true,min:0.01,max:100000000},method:{type:String,enum:["cash","bank_transfer","card_terminal","cheque","other"],required:true,immutable:true},reference:{type:String,trim:true,uppercase:true,maxlength:80},receivedAt:{type:Date,default:Date.now,required:true,immutable:true},receivedBy:{type:Schema.Types.ObjectId,ref:"User",required:true,immutable:true},receiptNumber:{type:String,required:true,trim:true,uppercase:true,maxlength:48,immutable:true}},{timestamps:true,versionKey:false});
+schema.index({institution:1,receiptNumber:1},{unique:true});schema.index({institution:1,invoice:1,receivedAt:-1});
+schema.pre("save",function(){if(!this.isNew)throw new Error("Finance payment records are immutable.");});
+for(const op of ["findOneAndUpdate","updateOne","updateMany","deleteOne","deleteMany","findOneAndDelete","replaceOne"] as const)schema.pre(op,function(){throw new Error("Finance payment records are immutable.");});
+export const FinancePaymentModel=mongoose.model("FinancePayment",schema);
