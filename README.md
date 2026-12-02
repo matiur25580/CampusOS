@@ -52,6 +52,14 @@ CampusOS is a foundation for universities, colleges and multi-campus institution
 - Append-only academic operations audit events record exam scheduling, lifecycle changes and grade entry/publication.
 - No GPA calculation, transcript issuance, grade appeals, student self-service authentication or official academic integrations are claimed.
 
+## Milestone 9 — Tuition & fee management
+- Institution-scoped fee invoices for currently enrolled students, with line items, due dates, currency and unique invoice numbers.
+- Partial and full manual payment recording with immutable receipt numbers and transactionally updated balances.
+- Pre-payment fee waivers with required reasons, invoice balance validation and append-only finance audit events.
+- Finance read/manage permissions, campus/department scope enforcement, paginated invoice listing and payment history.
+- React finance workspace for invoice issuance, payment recording, waiver application and outstanding-balance review.
+- No payment gateway, card-data collection, automated fee-plan generation, refunds, chargebacks, bank reconciliation or student self-service portal.
+
 ## Local development
 1. Install Node.js 22+ and Docker (optional).
 2. Copy .env.example to .env and set a unique JWT_SECRET.
@@ -67,6 +75,6 @@ Web: http://localhost:5173
 - npm run build
 
 ## Privacy and scope boundaries
-All dashboard names, counts, courses and activity entries are fictional demo data. Student registry, enrollment, academic catalog, course registration, timetable, attendance, exam and published grade metadata are implemented with tenant and campus/department scope checks. Admissions files, GPA calculation, official academic transcripts, grade appeals, payment transactions and official academic integrations are not implemented. The privacy policy endpoint documents safeguards for later student-record routes; it is not a substitute for those controls. Use synthetic student records only until institutional privacy, retention, access logging and legal-basis reviews are complete. Do not enter real applicant, faculty or payment information.
+All dashboard names, counts, courses and activity entries are fictional demo data. Student registry, enrollment, academic catalog, course registration, timetable, attendance, examination, published grade metadata and tuition invoice/payment ledger records are implemented with tenant and campus/department scope checks. Admissions files, GPA calculation, official academic transcripts, grade appeals, payment gateway integrations and official academic integrations are not implemented. The privacy policy endpoint documents safeguards for later student-record routes; it is not a substitute for those controls. Use synthetic student records only until institutional privacy, retention, access logging and legal-basis reviews are complete. Do not enter real applicant, faculty or payment information.
 
 Email invitations, owner transfer, SSO, MFA, official academic integrations, accreditation, government integration and real payment processing are not implemented. No autonomous admission decisions are claimed. This is not an accreditation certification or a claim of production readiness.
