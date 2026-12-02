@@ -19,8 +19,8 @@ const issueInput=z.object({requestId:z.string().refine(validId),copyNumber:z.coe
 const revokeInput=z.object({reason:z.string().trim().min(10).max(1000)});
 const page=z.object({page:z.coerce.number().int().min(1).default(1),limit:z.coerce.number().int().min(1).max(100).default(20),status:z.enum(["active","revoked"]).optional()});
 // Public verification reveals only minimal document metadata; raw tokens are never stored.
-academicCredentialsRouter.get("/academic-credentials/verify/:verificationCode",asyncHandler(async(req,res)=>{
- const code=z.string().regex(/^[a-f0-9]{64}$/i).parse(req.params.verificationCode);
+academicCredentialsRouter.post("/academic-credentials/verify",asyncHandler(async(req,res)=>{
+ const code=z.string().regex(/^[a-f0-9]{64}$/i).parse(req.body.verificationCode);
  const credential=await AcademicCredentialModel.findOne({verificationTokenHash:hash(code)}).select("+verificationTokenHash").lean();
  if(!credential){res.status(404).json({valid:false,status:"not_found"});return;}
  res.json({valid:credential.status==="active",status:credential.status,credentialType:credential.credentialType,serialNumber:credential.serialNumber,issuedAt:credential.issuedAt});
@@ -37,7 +37,7 @@ academicCredentialsRouter.post("/institutions/:institutionId/academic-credential
  try{
   const credential=await AcademicCredentialModel.create({institution:request.institution,request:request._id,student:request.student,campus:request.campus,department:request.department,credentialType:request.requestType,copyNumber:input.copyNumber,serialNumber:input.serialNumber,verificationTokenHash:hash(rawCode),issuedBy:actor(req),issuedAt:new Date(),status:"active"});
   await audit(req,credential._id,"academic_credential_issued","Registrar registered an issued academic credential.");
-  res.status(201).json({credential:safe(credential),verificationCode:rawCode,verificationPath:"/api/v1/academic-credentials/verify/"+rawCode,codeDisclosure:"This verification code is shown once. Store or deliver it securely; CampusOS stores only its SHA-256 digest."});
+  res.status(201).json({credential:safe(credential),verificationCode:rawCode,verificationEndpoint:"POST /api/v1/academic-credentials/verify",codeDisclosure:"This verification code is shown once. Store or deliver it securely; CampusOS stores only its SHA-256 digest."});
  }catch(error){if(typeof error==="object"&&error!==null&&"code" in error&&(error as {code?:number}).code===11000)throw new HttpError(409,"CREDENTIAL_ALREADY_REGISTERED","That serial number or request copy already has a credential record.");throw error;}
 }));
 academicCredentialsRouter.get("/institutions/:institutionId/academic-credentials",requirePermission("academic-credentials:read"),asyncHandler(async(req,res)=>{
