@@ -77,6 +77,14 @@ CampusOS is a foundation for universities, colleges and multi-campus institution
 - React workspace for case creation, assignment, status management and activity review.
 - No student self-service portal, clinical/counselling record, emergency response, SLA automation, external ticketing, notifications or document upload.
 
+## Milestone 12 — Admissions application & enrollment
+- Institution-scoped application intake with minimum applicant contact and academic-routing fields, generated application numbers, pagination, filters and escaped search.
+- Review lifecycle: submitted → under review → waitlisted / accepted / rejected; accepted applicants may be withdrawn or explicitly enrolled.
+- Bounded decision notes and append-only application events preserve submission, review, decision, withdrawal and enrollment history.
+- Explicit enrollment creates a minimal pre-enrolled student registry record and links it to the accepted application; institution-unique student numbers prevent duplicate identifiers.
+- Admissions permissions and campus/department scope checks protect every read and mutation; institution context is derived from authenticated membership.
+- No applicant portal, document upload, identity-document collection, automated scoring or decisions, offer-letter delivery, payment collection or external SIS integration.
+
 ## Local development
 1. Install Node.js 22+ and Docker (optional).
 2. Copy .env.example to .env and set a unique JWT_SECRET.
@@ -92,6 +100,6 @@ Web: http://localhost:5173
 - npm run build
 
 ## Privacy and scope boundaries
-All dashboard names, counts, courses and activity entries are fictional demo data. Student registry, enrollment, academic catalog, course registration, timetable, attendance, examination, published grade metadata, faculty teaching assignments, tuition invoice/payment ledger records and student support case workflows are implemented with tenant and campus/department scope checks. Admissions files, clinical/counselling records, GPA calculation, official academic transcripts, grade appeals, payment gateway integrations and official academic integrations are not implemented. The privacy policy endpoint documents safeguards for later student-record routes; it is not a substitute for those controls. Use synthetic student records only until institutional privacy, retention, access logging and legal-basis reviews are complete. Do not enter real applicant, faculty or payment information.
+All dashboard names, counts, courses and activity entries are fictional demo data. Student registry, admissions application workflow, enrollment, academic catalog, course registration, timetable, attendance, examination, published grade metadata, faculty teaching assignments, tuition invoice/payment ledger records and student support case workflows are implemented with tenant and campus/department scope checks. Admissions document intake, clinical/counselling records, GPA calculation, official academic transcripts, grade appeals, payment gateway integrations and official academic integrations are not implemented. The privacy policy endpoint documents safeguards for later student-record routes; it is not a substitute for those controls. Use synthetic student records only until institutional privacy, retention, access logging and legal-basis reviews are complete. Do not enter real applicant, faculty or payment information.
 
 Email invitations, owner transfer, SSO, MFA, official academic integrations, accreditation, government integration and real payment processing are not implemented. No autonomous admission decisions are claimed. This is not an accreditation certification or a claim of production readiness.
