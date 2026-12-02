@@ -1,0 +1,7 @@
+import mongoose,{Schema} from "mongoose";
+export type AttendanceStatus="present"|"absent"|"late"|"excused";
+const schema=new Schema({institution:{type:Schema.Types.ObjectId,ref:"Institution",required:true,immutable:true},session:{type:Schema.Types.ObjectId,ref:"ClassSession",required:true,immutable:true},student:{type:Schema.Types.ObjectId,ref:"Student",required:true,immutable:true},status:{type:String,enum:["present","absent","late","excused"],required:true},note:{type:String,trim:true,maxlength:240},recordedBy:{type:Schema.Types.ObjectId,ref:"User",required:true,immutable:true},recordedAt:{type:Date,default:Date.now,required:true,immutable:true}},{versionKey:false,timestamps:false});
+schema.index({institution:1,session:1,student:1},{unique:true});schema.index({institution:1,student:1,recordedAt:-1});
+schema.pre("save",function(){if(!this.isNew)throw new Error("Attendance records are immutable; use the attendance correction workflow.");});
+for(const op of ["findOneAndUpdate","updateOne","updateMany","deleteOne","deleteMany","findOneAndDelete","replaceOne"] as const)schema.pre(op,function(){throw new Error("Attendance records are append-only.");});
+export const AttendanceRecordModel=mongoose.model("AttendanceRecord",schema);
