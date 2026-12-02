@@ -21,6 +21,14 @@ const actor=(req:Request)=>req.authUser!._id;
 const global=(req:Request)=>["owner","institution_administrator"].includes(req.membership!.role);
 const assertStaffScope=(req:Request,student:InstanceType<typeof StudentModel>)=>{if(global(req))return;const m=req.membership!;if(!m.campusScopes.some(x=>String(x)===String(student.campus))||!m.departmentScopes.some(x=>String(x)===String(student.department)))throw new HttpError(404,"STUDENT_NOT_FOUND","The student record was not found.");};
 const guardianOnly=(req:Request)=>{if(req.membership!.role!=="guardian")throw new HttpError(403,"GUARDIAN_PORTAL_REQUIRED","Guardian portal access is required.");};
+guardianPortalRouter.get("/:institutionId/students/:studentId/guardian-access",requirePermission("students:read"),asyncHandler(async(req,res)=>{
+ if(!validId(req.params.studentId))throw new HttpError(404,"STUDENT_NOT_FOUND","The student record was not found.");
+ const student=await StudentModel.findOne({_id:req.params.studentId,institution:org(req)});
+ if(!student)throw new HttpError(404,"STUDENT_NOT_FOUND","The student record was not found.");
+ assertStaffScope(req,student);
+ const links=await GuardianStudentLinkModel.find({institution:org(req),student:student._id}).populate("guardian","name email status").sort({createdAt:-1}).lean();
+ res.json({guardianAccess:links.filter(l=>l.guardian).map(l=>{const g=l.guardian as unknown as {_id:mongoose.Types.ObjectId;name:string;email:string;status:string};return{id:String(l._id),relationship:l.relationship,status:l.status,verifiedAt:l.verifiedAt,revokedAt:l.revokedAt??null,guardian:{id:String(g._id),name:g.name,email:g.email,status:g.status}};})});
+}));
 guardianPortalRouter.post("/:institutionId/students/:studentId/guardian-access",requirePermission("students:manage"),asyncHandler(async(req,res)=>{
  if(!validId(req.params.studentId))throw new HttpError(404,"STUDENT_NOT_FOUND","The student record was not found.");
  const input=z.object({email:z.string().trim().email().max(254),relationship:z.enum(["parent","legal_guardian","guardian","caregiver"])}).parse(req.body);
