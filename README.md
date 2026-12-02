@@ -33,6 +33,17 @@ CampusOS is a foundation for universities, colleges and multi-campus institution
 - Append-only academic audit events and tenant/scope-protected registration history.
 - React workspace for courses, terms, sections and registration operations.
 
+## Milestone 6 — Timetable and room scheduling
+- Institution-scoped room registry with campus/department ownership, capacity and feature metadata.
+- Class sessions linked to course offerings, instructors and rooms; room/instructor time conflicts and capacity mismatches are rejected.
+- Validated scheduled/in-progress/completed/cancelled session lifecycle and scoped timetable reads.
+
+## Milestone 7 — Class attendance
+- Attendance outcomes (present, absent, late, excused) for students actively enrolled in the session's course offering.
+- Attendance recording is limited to in-progress sessions; duplicate entries are rejected and attendance is append-only.
+- A class session cannot be completed until every enrolled student has an attendance record.
+- Faculty attendance permissions are bounded by their assigned campus/department scopes.
+
 ## Local development
 1. Install Node.js 22+ and Docker (optional).
 2. Copy .env.example to .env and set a unique JWT_SECRET.
@@ -48,6 +59,6 @@ Web: http://localhost:5173
 - npm run build
 
 ## Privacy and scope boundaries
-All dashboard names, counts, courses and activity entries are fictional demo data. Student registry and enrollment lifecycle metadata are implemented with tenant and campus/department scope checks. Admissions files, grades, attendance, payment transactions, timetables and official academic transcripts are not implemented. The privacy policy endpoint documents safeguards for later student-record routes; it is not a substitute for those controls. Use synthetic student records only until institutional privacy, retention, access logging and legal-basis reviews are complete. Do not enter real applicant, faculty or payment information.
+All dashboard names, counts, courses and activity entries are fictional demo data. Student registry, enrollment, academic catalog, course registration, timetable and attendance metadata are implemented with tenant and campus/department scope checks. Admissions files, grades, payment transactions and official academic transcripts are not implemented. The privacy policy endpoint documents safeguards for later student-record routes; it is not a substitute for those controls. Use synthetic student records only until institutional privacy, retention, access logging and legal-basis reviews are complete. Do not enter real applicant, faculty or payment information.
 
 Email invitations, owner transfer, SSO, MFA, official academic integrations, accreditation, government integration and real payment processing are not implemented. No autonomous admission decisions are claimed. This is not an accreditation certification or a claim of production readiness.
