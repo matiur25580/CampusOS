@@ -1,0 +1,16 @@
+import {describe,expect,it} from "vitest";
+import request from "supertest";
+import mongoose from "mongoose";
+import {createApp} from "./app.js";
+import {AcademicExamModel} from "./models/AcademicExam.js";
+import {AcademicGradeResultModel} from "./models/AcademicGradeResult.js";
+const objectId=()=>new mongoose.Types.ObjectId();
+const examInput=(overrides:Record<string,unknown>={})=>({institution:objectId(),offering:objectId(),campus:objectId(),department:objectId(),title:"Final examination",examType:"final",startsAt:new Date("2027-05-01T09:00:00Z"),endsAt:new Date("2027-05-01T12:00:00Z"),maxMarks:100,passingMarks:40,createdBy:objectId(),...overrides});
+const resultInput=(overrides:Record<string,unknown>={})=>({institution:objectId(),exam:objectId(),offering:objectId(),student:objectId(),marksObtained:80,maxMarks:100,status:"draft",enteredBy:objectId(),updatedBy:objectId(),...overrides});
+describe("Examination and gradebook boundaries",()=>{const app=createApp();
+ it("requires authentication before exam access",async()=>{const r=await request(app).get("/api/v1/institutions/000000000000000000000001/exams");expect(r.status).toBe(401);expect(r.body.error.code).toBe("AUTHENTICATION_REQUIRED");});
+ it("requires authentication before grade history access",async()=>{const r=await request(app).get("/api/v1/institutions/000000000000000000000001/students/000000000000000000000002/grades");expect(r.status).toBe(401);});
+ it("rejects invalid exam dates and passing thresholds",async()=>{const invalidDates=new AcademicExamModel(examInput({endsAt:new Date("2027-05-01T08:00:00Z")}));await expect(invalidDates.validate()).rejects.toThrow("Exam end must be after its start.");const invalidThreshold=new AcademicExamModel(examInput({passingMarks:120}));await expect(invalidThreshold.validate()).rejects.toThrow("Passing marks cannot exceed maximum marks.");});
+ it("rejects marks above the maximum",async()=>{const result=new AcademicGradeResultModel(resultInput({marksObtained:101}));await expect(result.validate()).rejects.toThrow("Marks obtained cannot exceed maximum marks.");});
+ it("requires a publication timestamp for published results",async()=>{const result=new AcademicGradeResultModel(resultInput({status:"published"}));await expect(result.validate()).rejects.toThrow("Published results require a publication timestamp.");});
+});
