@@ -85,6 +85,13 @@ CampusOS is a foundation for universities, colleges and multi-campus institution
 - Admissions permissions and campus/department scope checks protect every read and mutation; institution context is derived from authenticated membership.
 - No applicant portal, document upload, identity-document collection, automated scoring or decisions, offer-letter delivery, payment collection or external SIS integration.
 
+## Milestone 13 — Student portal & self-service experience
+- Authorized staff can link an existing active CampusOS account to a student registry record; one-to-one account linkage is enforced per institution.
+- A dedicated student membership is restricted to the linked campus and department and cannot be assigned through the generic staff membership endpoint.
+- Students can view only their own academic profile, current course registrations, timetable, attendance history and published grades.
+- Student identity is derived from the authenticated account and tenant membership; no client-supplied student identifier is trusted.
+- Portal access and views are appended to the student audit stream; the React workspace is read-only.
+- No student-driven course changes, attendance corrections, grade amendments, transcripts, fee payments, notifications, applicant portal or document uploads are included.
 ## Local development
 1. Install Node.js 22+ and Docker (optional).
 2. Copy .env.example to .env and set a unique JWT_SECRET.
