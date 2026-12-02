@@ -115,3 +115,8 @@ Email invitations, owner transfer, SSO, MFA, official academic integrations, acc
 ### Milestone 14 — Student self-service course registration
 
 Students can browse eligible course sections, register within published term windows, join capacity-controlled waitlists, and drop their own registrations before the term starts. Registration and waitlist promotion are audited; access is restricted to the authenticated student's institution, campus, and department. See [Milestone 14 documentation](docs/milestone-14-student-course-registration.md).
+
+
+### Milestone 15 — Student finance self-service & fee transparency
+
+Students can view their own institution-issued invoices, line-item fee breakdowns, issue and due dates, waivers, paid amounts, outstanding balances and recorded payment receipts from the student portal. The API derives the student from the authenticated student membership and linked record; no client-supplied student or invoice identifier is trusted. Finance views are recorded in the append-only student audit stream. This milestone is read-only: it does not accept payments, alter invoices, issue refunds or verify external bank settlement. See [Milestone 15 documentation](docs/milestone-15-student-finance-self-service.md).
