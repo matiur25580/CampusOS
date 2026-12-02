@@ -3,3 +3,5 @@
 
 .grade-input{width:110px;max-width:100%;background:#0d1b18;color:#e5eee8;border:1px solid #385246;border-radius:7px;padding:9px 10px;font-size:11px}.table-wrap td small{display:block;color:#8ba095;font-size:9px;margin-top:4px}.stack-form label{display:grid;gap:5px;color:#9bb1a5;font-size:10px}.stack-form label input{min-width:145px}
 .portal-main{max-width:1180px}.portal-main>header{margin-bottom:24px}.portal-profile{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:18px}.portal-profile>div{display:grid;gap:7px}.portal-profile small{color:#8ba095;font-size:9px;letter-spacing:1px}.portal-profile strong{font-size:13px;color:#dce9e1}.portal-main .two-col{align-items:start}@media(max-width:650px){.portal-profile{grid-template-columns:repeat(2,minmax(0,1fr))}.portal-main{padding:22px 14px}.portal-main>header{align-items:flex-start}}
+
+.registration-notice{margin:10px 0;padding:10px 12px;border:1px solid #385a48;background:#172e24;color:#a9dfbb;border-radius:7px;font-size:11px}
