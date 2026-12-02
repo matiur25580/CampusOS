@@ -65,8 +65,8 @@ studentRegistrationRouter.delete("/:institutionId/student-portal/registrations/:
  }
  if(registration.status==="enrolled"){
   await CourseOfferingModel.updateOne({_id:offering._id,institution:org(req),enrollmentCount:{$gt:0}},{$inc:{enrollmentCount:-1}});
-  const next=await CourseRegistrationModel.findOneAndUpdate({institution:org(req),offering:offering._id,status:"waitlisted"},{$set:{status:"enrolled"}},{sort:{registeredAt:1},new:true});
-  if(next){await CourseOfferingModel.updateOne({_id:offering._id,institution:org(req),$expr:{$lt:["$enrollmentCount","$capacity"]}},{$inc:{enrollmentCount:1}});await audit(req,next._id,"waitlist_promoted","Waitlisted student promoted after a student drop.");}
+  const seat=await CourseOfferingModel.findOneAndUpdate({_id:offering._id,institution:org(req),$expr:{$lt:["$enrollmentCount","$capacity"]}},{$inc:{enrollmentCount:1}},{new:true});
+  if(seat){const next=await CourseRegistrationModel.findOneAndUpdate({institution:org(req),offering:offering._id,status:"waitlisted"},{$set:{status:"enrolled"}},{sort:{registeredAt:1},new:true});if(next)await audit(req,next._id,"waitlist_promoted","Waitlisted student promoted after a student drop.");else await CourseOfferingModel.updateOne({_id:offering._id,institution:org(req),enrollmentCount:{$gt:0}},{$inc:{enrollmentCount:-1}});}
  }
  await audit(req,registration._id,"registration_dropped","Student dropped course registration through the self-service portal.");
  res.json({registration:{id:String(registration._id),status:"dropped"}});
