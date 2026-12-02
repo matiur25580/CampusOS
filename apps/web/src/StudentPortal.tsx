@@ -2,6 +2,7 @@ import {useCallback,useEffect,useState} from "react";
 import StudentCourseRegistration from "./StudentCourseRegistration";
 import StudentFinanceSelfService from "./StudentFinanceSelfService";
 import StudentGradeAppeals from "./StudentGradeAppeals";
+import StudentAcademicRecordRequests from "./StudentAcademicRecordRequests";
 type Profile={studentNumber:string;displayName:string;program:string;cohort?:string;enrollmentStatus:string;enrollmentDate?:string;expectedCompletionDate?:string};
 type Registration={id:string;status:string;registeredAt:string;section?:string;course?:{code:string;title:string;credits:number}|null;term?:{name:string;code:string}|null};
 type Session={id:string;title:string;startsAt:string;endsAt:string;status:string;section?:string;course?:{code:string;title:string}|null};
