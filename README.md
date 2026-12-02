@@ -110,3 +110,8 @@ Web: http://localhost:5173
 All dashboard names, counts, courses and activity entries are fictional demo data. Student registry, admissions application workflow, enrollment, academic catalog, course registration, timetable, attendance, examination, published grade metadata, faculty teaching assignments, tuition invoice/payment ledger records and student support case workflows are implemented with tenant and campus/department scope checks. Admissions document intake, clinical/counselling records, GPA calculation, official academic transcripts, grade appeals, payment gateway integrations and official academic integrations are not implemented. The privacy policy endpoint documents safeguards for later student-record routes; it is not a substitute for those controls. Use synthetic student records only until institutional privacy, retention, access logging and legal-basis reviews are complete. Do not enter real applicant, faculty or payment information.
 
 Email invitations, owner transfer, SSO, MFA, official academic integrations, accreditation, government integration and real payment processing are not implemented. No autonomous admission decisions are claimed. This is not an accreditation certification or a claim of production readiness.
+
+
+### Milestone 14 — Student self-service course registration
+
+Students can browse eligible course sections, register within published term windows, join capacity-controlled waitlists, and drop their own registrations before the term starts. Registration and waitlist promotion are audited; access is restricted to the authenticated student's institution, campus, and department. See [Milestone 14 documentation](docs/milestone-14-student-course-registration.md).
