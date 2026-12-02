@@ -40,8 +40,9 @@ studentRegistrationRouter.post("/:institutionId/student-portal/registrations",re
  if(!offering)throw new HttpError(404,"OFFERING_NOT_AVAILABLE","This course section is not available for your academic scope.");
  const [term,course]=await Promise.all([AcademicTermModel.findOne({_id:offering.term,institution:org(req),status:"open",registrationOpensAt:{$lte:now},registrationClosesAt:{$gte:now}}).select("_id"),AcademicCourseModel.findOne({_id:offering.course,institution:org(req),status:"active"}).select("_id code title")]);
  if(!term||!course)throw new HttpError(409,"REGISTRATION_WINDOW_CLOSED","Registration is not open for this course section.");
- const sameCourse=await CourseRegistrationModel.findOne({institution:org(req),student:student._id,status:{$in:["enrolled","waitlisted"]}}).populate({path:"offering",match:{course:course._id,term:term._id},select:"_id"});
- if(sameCourse&&sameCourse.offering)throw new HttpError(409,"COURSE_ALREADY_REGISTERED","You already have an active registration for this course in this term.");
+ const sameCourseOfferings=await CourseOfferingModel.find({institution:org(req),course:course._id,term:term._id}).select("_id");
+ const sameCourse=await CourseRegistrationModel.exists({institution:org(req),student:student._id,offering:{$in:sameCourseOfferings.map(o=>o._id)},status:{$in:["enrolled","waitlisted"]}});
+ if(sameCourse)throw new HttpError(409,"COURSE_ALREADY_REGISTERED","You already have an active registration for this course in this term.");
  let registration;
  try{registration=await CourseRegistrationModel.create({institution:org(req),student:student._id,offering:offering._id,status:"waitlisted",createdBy:req.authUser!._id});}
  catch(e){if((e as {code?:number})?.code===11000)throw new HttpError(409,"REGISTRATION_EXISTS","You already have an active or previous registration for this section.");throw e;}
