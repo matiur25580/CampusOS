@@ -1,0 +1,10 @@
+import mongoose,{Schema} from "mongoose";
+export const SUPPORT_CATEGORIES=["academic_advising","registration","financial_support","documentation","campus_services","other"] as const;
+export const SUPPORT_PRIORITIES=["low","normal","high","urgent"] as const;
+export const SUPPORT_STATUSES=["open","in_progress","waiting_on_student","resolved","closed"] as const;
+const schema=new Schema({institution:{type:Schema.Types.ObjectId,ref:"Institution",required:true,immutable:true},student:{type:Schema.Types.ObjectId,ref:"Student",required:true,immutable:true},campus:{type:Schema.Types.ObjectId,ref:"Campus",required:true,immutable:true},department:{type:Schema.Types.ObjectId,ref:"Department",required:true,immutable:true},caseNumber:{type:String,required:true,immutable:true,trim:true,uppercase:true,maxlength:48},category:{type:String,enum:SUPPORT_CATEGORIES,required:true},subject:{type:String,required:true,trim:true,minlength:4,maxlength:140},description:{type:String,required:true,trim:true,minlength:8,maxlength:1200},priority:{type:String,enum:SUPPORT_PRIORITIES,default:"normal",required:true},status:{type:String,enum:SUPPORT_STATUSES,default:"open",required:true},assignedTo:{type:Schema.Types.ObjectId,ref:"User",default:null},createdBy:{type:Schema.Types.ObjectId,ref:"User",required:true,immutable:true},resolvedAt:{type:Date,default:null},closedAt:{type:Date,default:null}},{timestamps:true,versionKey:false});
+schema.index({institution:1,caseNumber:1},{unique:true});
+schema.index({institution:1,campus:1,department:1,status:1,updatedAt:-1});
+schema.index({institution:1,student:1,createdAt:-1});
+schema.index({institution:1,assignedTo:1,status:1,updatedAt:-1});
+export const SupportCaseModel=mongoose.model("SupportCase",schema);
