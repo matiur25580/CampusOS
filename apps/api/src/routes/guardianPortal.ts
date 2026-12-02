@@ -21,7 +21,7 @@ const actor=(req:Request)=>req.authUser!._id;
 const global=(req:Request)=>["owner","institution_administrator"].includes(req.membership!.role);
 const assertStaffScope=(req:Request,student:InstanceType<typeof StudentModel>)=>{if(global(req))return;const m=req.membership!;if(!m.campusScopes.some(x=>String(x)===String(student.campus))||!m.departmentScopes.some(x=>String(x)===String(student.department)))throw new HttpError(404,"STUDENT_NOT_FOUND","The student record was not found.");};
 const guardianOnly=(req:Request)=>{if(req.membership!.role!=="guardian")throw new HttpError(403,"GUARDIAN_PORTAL_REQUIRED","Guardian portal access is required.");};
-guardianPortalRouter.get("/:institutionId/students/:studentId/guardian-access",requirePermission("students:read"),asyncHandler(async(req,res)=>{
+guardianPortalRouter.get("/:institutionId/students/:studentId/guardian-access",requirePermission("students:manage"),asyncHandler(async(req,res)=>{
  if(!validId(req.params.studentId))throw new HttpError(404,"STUDENT_NOT_FOUND","The student record was not found.");
  const student=await StudentModel.findOne({_id:req.params.studentId,institution:org(req)});
  if(!student)throw new HttpError(404,"STUDENT_NOT_FOUND","The student record was not found.");
@@ -40,12 +40,15 @@ guardianPortalRouter.post("/:institutionId/students/:studentId/guardian-access",
  let membershipCreated=false;
  const existingMembership=await MembershipModel.findOne({institution:org(req),user:user._id});
  if(existingMembership&&existingMembership.role!=="guardian")throw new HttpError(409,"INSTITUTION_MEMBERSHIP_EXISTS","This account already has a non-guardian membership in the institution.");
+ if(existingMembership&&existingMembership.status!=="active")throw new HttpError(409,"GUARDIAN_MEMBERSHIP_INACTIVE","The existing guardian membership is suspended and must be reviewed before linking.");
  if(!existingMembership){await MembershipModel.create({institution:org(req),user:user._id,role:"guardian",campusScopes:[],departmentScopes:[],createdBy:actor(req)});membershipCreated=true;}
+ let createdLinkId:mongoose.Types.ObjectId|undefined;
  try{
   const link=await GuardianStudentLinkModel.create({institution:org(req),guardian:user._id,student:student._id,relationship:input.relationship,verifiedBy:actor(req),status:"active"});
+  createdLinkId=link._id;
   await StudentAuditEventModel.create({institution:org(req),student:student._id,actor:actor(req),action:"guardian_access_linked",summary:"Institution staff verified and linked a guardian relationship"});
   res.status(201).json({guardianAccess:{id:String(link._id),studentId:String(student._id),guardian:{id:String(user._id),name:user.name,email:user.email},relationship:link.relationship,status:link.status,verifiedAt:link.verifiedAt}});
- }catch(e){if(membershipCreated)await MembershipModel.deleteOne({institution:org(req),user:user._id,role:"guardian"});if((e as {code?:number})?.code===11000)throw new HttpError(409,"GUARDIAN_LINK_EXISTS","This guardian is already linked to the student.");throw e;}
+ }catch(e){if(createdLinkId)await GuardianStudentLinkModel.deleteOne({_id:createdLinkId,institution:org(req)});if(membershipCreated)await MembershipModel.deleteOne({institution:org(req),user:user._id,role:"guardian"});if((e as {code?:number})?.code===11000)throw new HttpError(409,"GUARDIAN_LINK_EXISTS","This guardian is already linked to the student.");throw e;}
 }));
 guardianPortalRouter.delete("/:institutionId/guardian-access/:linkId",requirePermission("students:manage"),asyncHandler(async(req,res)=>{
  if(!validId(req.params.linkId))throw new HttpError(404,"GUARDIAN_LINK_NOT_FOUND","Guardian access was not found.");
