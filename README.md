@@ -120,3 +120,43 @@ Students can browse eligible course sections, register within published term win
 ### Milestone 15 — Student finance self-service & fee transparency
 
 Students can view their own institution-issued invoices, line-item fee breakdowns, issue and due dates, waivers, paid amounts, outstanding balances and recorded payment receipts from the student portal. The API derives the student from the authenticated student membership and linked record; no client-supplied student or invoice identifier is trusted. Finance views are recorded in the append-only student audit stream. This milestone is read-only: it does not accept payments, alter invoices, issue refunds or verify external bank settlement. See [Milestone 15 documentation](docs/milestone-15-student-finance-self-service.md).
+
+
+---
+
+## Product brief and intended users
+CampusOS supports universities, colleges and multi-campus institutions, including registrars, admissions teams, faculty, department administrators, finance, student services, auditors and students. Its goal is a unified student lifecycle workspace with strict institution and campus/department scope.
+
+## Enterprise capability map
+- Institution identity, role membership and campus/department scope controls.
+- Student registry, admissions, course catalog, terms, sections and capacity-aware registration.
+- Timetable, attendance, exams, grade publication and faculty assignment.
+- Tuition invoice/payment ledger and student-support cases.
+- Student self-service reads and append-only academic audit events.
+
+## Architecture and quality
+React/TypeScript/Vite, Express/TypeScript and MongoDB/Mongoose with tenant-aware APIs and Zod configuration validation. Run `npm run typecheck`, `npm test` and `npm run build`; review CI independently. Use synthetic records during development and validate campus/department scope on every read and mutation.
+
+## Student privacy and operational boundaries
+Student records are sensitive. Apply least privilege, access logging, retention controls, correction workflows, secure secrets, HTTPS, backups and independent privacy/security review. Dashboard names, counts and activity must remain fictional. No autonomous admissions decisions, official transcripts, GPA calculation, payment gateway or government/academic integration is implied unless documented as implemented.
+
+## Illustrative dashboard gallery
+These 12 vertically arranged panels are **illustrative UI mockups** with fictional student and course data. They are not captured live screens or actual institutional records.
+
+![CampusOS twelve illustrative dashboard screens](docs/assets/dashboard-gallery.svg)
+
+1. **Campus operations overview** — Institution activity, student lifecycle and campus indicators.
+2. **Student registry** — Scoped student profiles and enrollment states.
+3. **Admissions pipeline** — Application intake, review and decision history.
+4. **Academic catalog and terms** — Courses, departments, terms and section capacity.
+5. **Course registration and waitlist** — Enrollment seats, waitlist order and registration windows.
+6. **Timetable and room scheduling** — Room and instructor conflicts across sessions.
+7. **Attendance workspace** — Session attendance with faculty scope.
+8. **Examination and gradebook** — Exam schedule, result entry and published grades.
+9. **Tuition and fee operations** — Invoices, payment records and finance audit.
+10. **Faculty workload directory** — Teaching assignments and scheduled workload.
+11. **Student services cases** — Support requests, assignment and case activity.
+12. **Student self-service portal** — Own timetable, registration, attendance and published grades.
+
+## Roadmap and production readiness
+Existing milestone sections are the source of truth. Future candidates include secure admissions evidence intake, notification delivery, accessibility validation, SIS/LMS adapters, privacy retention automation, observability and disaster-recovery exercises. These are not claimed as delivered. Use synthetic student records until institutional legal/privacy reviews are complete.
