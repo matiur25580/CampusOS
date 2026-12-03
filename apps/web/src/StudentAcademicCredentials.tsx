@@ -1,0 +1,9 @@
+import {useCallback,useEffect,useState} from "react";
+type Credential={id:string;credentialType:string;copyNumber:number;serialNumber:string;status:string;issuedAt:string;revokedAt:string|null;revocationReason:string|null};
+const API=(import.meta.env.VITE_API_URL as string|undefined)||"http://localhost:4000/api/v1";
+export default function StudentAcademicCredentials({institutionId,token}:{institutionId:string;token:string}){
+ const[items,setItems]=useState<Credential[]>([]),[error,setError]=useState("");
+ const load=useCallback(async()=>{const r=await fetch(API+"/institutions/"+institutionId+"/student-portal/academic-credentials",{headers:{authorization:"Bearer "+token}});const b=await r.json().catch(()=>({error:{message:"Unexpected server response"}}));if(!r.ok)throw new Error(b.error?.message||"Unable to load credential records");setItems(b.credentials);},[institutionId,token]);
+ useEffect(()=>{void load().catch(e=>setError(e.message));},[load]);
+ return <section className="panel"><div className="panel-head"><div><h2>Issued academic credentials</h2><p className="muted">Institution-issued transcript and enrollment verification register entries.</p></div><span className="student-count">{items.length} records</span></div>{error&&<p className="error">{error}</p>}<div className="simple-list">{items.map(c=><div key={c.id}><b>{c.serialNumber} · {c.credentialType.replaceAll("_"," ")}</b><span>Copy {c.copyNumber} · {new Date(c.issuedAt).toLocaleDateString()} · {c.status}</span>{c.revocationReason&&<small>Revocation: {c.revocationReason}</small>}</div>)}{!items.length&&<p className="muted">No official academic credentials have been registered for your account.</p>}</div><p className="muted appeal-disclaimer">This list reflects institutional register metadata only. Contact the Registrar for the actual document and any verification code shared through the institution's secure process.</p></section>;
+}
