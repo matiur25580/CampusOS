@@ -140,3 +140,42 @@ Students can request an official transcript or enrollment verification, select a
 ### Milestone 20 — Official academic credential issuance & verification register
 
 After an M19 request is fulfilled, authorized Registrars can register each issued copy with an institution-unique serial number and a one-time 256-bit verification code. Only a SHA-256 digest is stored. Public verification returns minimal credential type, serial, issue date and active/revoked status without disclosing student identity or academic details. Students can view their own credential register entries; authorized staff can revoke with a reason. CampusOS does not generate, sign, host or deliver documents. See [Milestone 20 documentation](docs/milestone-20-credential-verification.md).
+
+---
+
+## Product brief and intended users
+CampusOS supports universities, colleges and multi-campus institutions, including registrars, admissions teams, faculty, department administrators, finance, student services, auditors and students. Its goal is a unified student lifecycle workspace with strict institution and campus/department scope.
+
+## Enterprise capability map
+- Institution identity, role membership and campus/department scope controls.
+- Student registry, admissions, course catalog, terms, sections and capacity-aware registration.
+- Timetable, attendance, exams, grade publication and faculty assignment.
+- Tuition invoice/payment ledger and student-support cases.
+- Student self-service reads and append-only academic audit events.
+
+## Architecture and quality
+React/TypeScript/Vite, Express/TypeScript and MongoDB/Mongoose with tenant-aware APIs and Zod configuration validation. Run `npm run typecheck`, `npm test` and `npm run build`; review CI independently. Use synthetic records during development and validate campus/department scope on every read and mutation.
+
+## Student privacy and operational boundaries
+Student records are sensitive. Apply least privilege, access logging, retention controls, correction workflows, secure secrets, HTTPS, backups and independent privacy/security review. Dashboard names, counts and activity must remain fictional. No autonomous admissions decisions, official transcripts, GPA calculation, payment gateway or government/academic integration is implied unless documented as implemented.
+
+## Illustrative dashboard gallery
+These 12 vertically arranged panels are **illustrative UI mockups** with fictional student and course data. They are not captured live screens or actual institutional records.
+
+![CampusOS twelve illustrative dashboard screens](docs/assets/dashboard-gallery.svg)
+
+1. **Campus operations overview** — Institution activity, student lifecycle and campus indicators.
+2. **Student registry** — Scoped student profiles and enrollment states.
+3. **Admissions pipeline** — Application intake, review and decision history.
+4. **Academic catalog and terms** — Courses, departments, terms and section capacity.
+5. **Course registration and waitlist** — Enrollment seats, waitlist order and registration windows.
+6. **Timetable and room scheduling** — Room and instructor conflicts across sessions.
+7. **Attendance workspace** — Session attendance with faculty scope.
+8. **Examination and gradebook** — Exam schedule, result entry and published grades.
+9. **Tuition and fee operations** — Invoices, payment records and finance audit.
+10. **Faculty workload directory** — Teaching assignments and scheduled workload.
+11. **Student services cases** — Support requests, assignment and case activity.
+12. **Student self-service portal** — Own timetable, registration, attendance and published grades.
+
+## Roadmap and production readiness
+Existing milestone sections are the source of truth. Future candidates include secure admissions evidence intake, notification delivery, accessibility validation, SIS/LMS adapters, privacy retention automation, observability and disaster-recovery exercises. These are not claimed as delivered. Use synthetic student records until institutional legal/privacy reviews are complete.
